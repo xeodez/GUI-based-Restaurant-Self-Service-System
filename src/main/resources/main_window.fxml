@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- import komponen menubar dan layout borderpane buat kerangka jendela utama aplikasi -->
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+
+<!-- layout pembungkus utama (rootpane) ukuran 1050x650 yang dikendaliin sama mainwindowcontroller.
+     bagian center-nya sengaja dikosongin di fxml karena bakal diisi dinamis lewat code java
+     pas pindah-pindah antara halaman kiosk order dan halaman kelola menu -->
+<BorderPane fx:id="rootPane" prefHeight="650.0" prefWidth="1050.0"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="main.java.controller.MainWindowController">
+    <!-- bagian atas window diisi menubar buat navigasi pindah mode aplikasi -->
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <menus>
+                <Menu mnemonicParsing="false" text="Mode Aplikasi">
+                    <items>
+                        <!-- menu buat nampilin halaman pemesanan pelanggan (kiosk_order.fxml) lewat handleopenkiosk() -->
+                        <MenuItem mnemonicParsing="false" onAction="#handleOpenKiosk" text="Kiosk Pemesanan (Pelanggan)" />
+                        <!-- menu buat pindah ke halaman admin crud data menu (menu_manage.fxml) lewat handleopenmanagemenu() -->
+                        <MenuItem mnemonicParsing="false" onAction="#handleOpenManageMenu" text="Kelola Data Menu (CRUD Admin)" />
+                        <!-- garis pemisah biar opsi exit terpisah rapi -->
+                        <SeparatorMenuItem />
+                        <!-- menu buat nutup aplikasi lewat handleexit() -->
+                        <MenuItem mnemonicParsing="false" onAction="#handleExit" text="Exit" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+</BorderPane>

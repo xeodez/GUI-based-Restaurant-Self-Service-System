@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- import komponen form input, tableview, propertyvaluefactory, dan layout buat halaman admin menu -->
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- container utama halaman kelola menu yang nyusun judul, form crud, dan tabel daftar menu secara vertikal,
+     langsung terhubung ke menumanagecontroller -->
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.MenuManageController">
+    <padding>
+        <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+    </padding>
+
+    <children>
+        <!-- judul halaman manajemen master data menu -->
+        <Label text="Kelola Master Data Menu (Food &amp; Drink)" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+        <!-- grid form input buat nambah atau ngedit data menu -->
+        <GridPane hgap="10.0" vgap="10.0">
+            <children>
+                <!-- pilihan kategori menu (food atau drink), pas diganti manggil handlecategorychange()
+                     buat nyesuain opsi porsi atau suhu di bawahnya -->
+                <Label text="Kategori:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="categoryComboBox" value="Food" prefWidth="200.0"
+                          onAction="#handleCategoryChange"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Food" />
+                            <String fx:value="Drink" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <!-- input kode unik menu dalam bentuk angka -->
+                <Label text="Kode Menu (Angka):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="codeField" promptText="Contoh: 103" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <!-- input nama makanan atau minuman -->
+                <Label text="Nama Menu:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="nameField" promptText="Contoh: Mie Goreng Jawa" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <!-- input harga satuan menu dalam rupiah -->
+                <Label text="Harga (Rp):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="priceField" promptText="Contoh: 28000" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <!-- label dan dropdown dinamis: berubah jadi porsi (regular/large) kalau food,
+                     atau penyajian (cold/hot) kalau drink -->
+                <Label fx:id="detailLabel" text="Porsi:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <ComboBox fx:id="detailComboBox" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <!-- deretan tombol aksi crud yang masing-masing nyambung ke method handler di menumanagecontroller -->
+                <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                    <children>
+                        <Button text="Tambah" onAction="#handleSubmit" />
+                        <Button text="Update" onAction="#handleUpdate" />
+                        <Button text="Delete" onAction="#handleDelete" />
+                        <Button text="Clear" onAction="#clearForm" />
+                    </children>
+                </HBox>
+
+                <!-- label indikator status koneksi database postgresql dan notifikasi hasil operasi crud -->
+                <Label fx:id="lblStatus" text="Status: Menunggu koneksi..."
+                       GridPane.columnIndex="0" GridPane.rowIndex="6" GridPane.columnSpan="2" />
+            </children>
+        </GridPane>
+
+        <!-- tabel utama buat nampilin seluruh daftar menu dari database, otomatis melar ngisi sisa tinggi layar -->
+        <TableView fx:id="menuTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <!-- tiap kolom pake propertyvaluefactory buat narik data otomatis dari getter class menuitem, food, dan drink -->
+                <TableColumn text="ID" prefWidth="50.0">
+                    <cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Kode" prefWidth="70.0">
+                    <cellValueFactory><PropertyValueFactory property="menuCode" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Kategori" prefWidth="90.0">
+                    <cellValueFactory><PropertyValueFactory property="category" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Nama Menu" prefWidth="220.0">
+                    <cellValueFactory><PropertyValueFactory property="menuName" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Harga (Rp)" prefWidth="110.0">
+                    <cellValueFactory><PropertyValueFactory property="menuPrice" /></cellValueFactory>
+                </TableColumn>
+                <!-- kolom keterangan manggil getdetailinfo() secara polimorfik biar otomatis nampilin porsi atau suhu -->
+                <TableColumn text="Keterangan (Porsi / Penyajian)" prefWidth="180.0">
+                    <cellValueFactory><PropertyValueFactory property="detailInfo" /></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </children>
+</VBox>

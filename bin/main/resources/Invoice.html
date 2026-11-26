@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>Struk Pemesanan - {{RECEIPT_NO}}</title>
+    <link rel="stylesheet" href="./css/styleStruk.css">
+</head>
+<body>
+    <div class="receipt-box">
+        <div class="header">
+            <h2>Alclerel Diner</h2>
+            <div>Struk Bukti Pemesanan Resmi</div>
+            <div class="queue-badge">Nomor Antrean: #{{QUEUE_NO}}</div>
+        </div>
+
+        <table class="info-grid">
+            <tr>
+                <td><strong>ID Struk:</strong> {{RECEIPT_NO}}</td>
+                <td class="text-right"><strong>Waktu:</strong> {{ORDER_TIME}}</td>
+            </tr>
+            <tr>
+                <td><strong>Pelanggan:</strong> {{CUSTOMER_NAME}}</td>
+                <td class="text-right"><strong>No. HP:</strong> {{CUSTOMER_PHONE}}</td>
+            </tr>
+        </table>
+
+        <table class="items">
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Nama Menu</th>
+                    <th>Harga</th>
+                    <th>Pajak</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ITEM_ROWS}}
+            </tbody>
+        </table>
+
+        <table class="summary">
+            <tr>
+                <td>Subtotal Menu:</td>
+                <td class="summary-amount">Rp {{SUBTOTAL}}</td>
+            </tr>
+            <tr>
+                <td>Total Pajak (Food 20%, Drink 10%):</td>
+                <td>Rp {{TOTAL_TAX}}</td>
+            </tr>
+            <tr class="grand-total">
+                <td>Total Bayar:</td>
+                <td>Rp {{GRAND_TOTAL}}</td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            <p>Terima kasih telah memesan! Silakan tunggu nomor antrean Anda dipanggil.</p>
+        </div>
+    </div>
+</body>
+</html>

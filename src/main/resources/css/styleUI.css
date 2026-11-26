@@ -1,0 +1,226 @@
+@font-face {
+    font-family: "Lexend Medium";
+    src: url("../fonts/lexend-medium.ttf");
+}
+
+.root {
+    -fx-font-family: "Lexend Medium", "Segoe UI", sans-serif;
+    -fx-background-color: #ffffff;
+}
+
+/* --- SIDEBAR KIRI --- */
+.sidebar-logo-box {
+    -fx-background-color: #333333;
+    -fx-alignment: center;
+    -fx-padding: 12 10 12 10;
+}
+
+.category-btn {
+    -fx-background-color: #e6e6e6;
+    -fx-text-fill: #111111;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0;
+    -fx-padding: 22 10 22 10;
+    -fx-cursor: hand;
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 10;
+}
+
+.category-btn:hover {
+    -fx-background-color: #d9d9d9;
+}
+
+.category-btn-active {
+    -fx-background-color: #f15a24;
+    -fx-text-fill: #111111;
+}
+
+.category-btn-active:hover {
+    -fx-background-color: #e04e19;
+}
+
+.sidebar-bottom-box {
+    -fx-background-color: #ffffff;
+    -fx-alignment: bottom-center;
+    -fx-padding: 20 10 25 10;
+}
+
+/* --- AREA TENGAH (KATALOG MENU) --- */
+.center-top-bar {
+    -fx-background-color: #333333;
+    -fx-padding: 14 20 14 20;
+    -fx-alignment: center-left;
+}
+
+.center-top-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.refresh-btn {
+    -fx-background-color: #4d4d4d;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 15;
+    -fx-padding: 5 14 5 14;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+}
+
+.refresh-btn:hover {
+    -fx-background-color: #f15a24;
+}
+
+.menu-scroll {
+    -fx-background-color: #ffffff;
+    -fx-background: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.menu-scroll > .viewport {
+    -fx-background-color: #ffffff;
+}
+
+/* Kartu Menu */
+.menu-card {
+    -fx-background-color: #d4d4d4;
+    -fx-padding: 12 12 10 12;
+    -fx-alignment: top-center;
+    -fx-spacing: 6;
+}
+
+/* Bingkai Putih + Shadow Tipis untuk Foto Menu JPG */
+.menu-image-frame {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #bbbbbb;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.22), 6, 0, 0, 2);
+}
+
+.menu-card-title {
+    -fx-text-fill: #111111;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.menu-card-detail {
+    -fx-text-fill: #444444;
+    -fx-font-size: 10px;
+}
+
+.menu-card-price {
+    -fx-text-fill: #222222;
+    -fx-font-size: 11px;
+}
+
+/* Tombol Bulat Oranye (+, -, x) */
+.circle-action-btn {
+    -fx-background-color: #f15a24;
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 50;
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-max-width: 28;
+    -fx-max-height: 28;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.circle-action-btn:hover {
+    -fx-background-color: #d94814;
+}
+
+/* --- PANEL KANAN (KERANJANG KAMU) --- */
+.cart-header {
+    -fx-background-color: #f15a24;
+    -fx-padding: 14 20 14 20;
+    -fx-alignment: center;
+}
+
+.cart-header-label {
+    -fx-text-fill: #111111;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.cart-panel-body {
+    -fx-background-color: #333333;
+    -fx-padding: 15 16 18 16;
+}
+
+.cart-scroll {
+    -fx-background-color: #333333;
+    -fx-background: #333333;
+    -fx-border-color: transparent;
+}
+
+.cart-scroll > .viewport {
+    -fx-background-color: #333333;
+}
+
+/* Baris Item Keranjang Bentuk Kapsul Putih */
+.cart-item-pill {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12 6 14;
+    -fx-alignment: center-left;
+}
+
+.cart-item-name {
+    -fx-text-fill: #111111;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cart-item-meta {
+    -fx-text-fill: #333333;
+    -fx-font-size: 11px;
+}
+
+/* Kotak Ringkasan & Input Checkout */
+.checkout-box {
+    -fx-background-color: #e6e6e6;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16 14 16;
+}
+
+.summary-label {
+    -fx-text-fill: #111111;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.summary-total-label {
+    -fx-text-fill: #111111;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.checkout-field {
+    -fx-background-color: #bdbdbd;
+    -fx-background-radius: 8;
+    -fx-prompt-text-fill: #666666;
+    -fx-text-fill: #111111;
+    -fx-font-size: 12px;
+    -fx-padding: 8 12 8 12;
+}
+
+.checkout-btn {
+    -fx-background-color: #f15a24;
+    -fx-text-fill: #111111;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 9 34 9 34;
+    -fx-cursor: hand;
+}
+
+.checkout-btn:hover {
+    -fx-background-color: #d94814;
+}

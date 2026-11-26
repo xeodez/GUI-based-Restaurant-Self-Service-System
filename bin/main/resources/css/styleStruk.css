@@ -1,0 +1,114 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    padding: 30px;
+    color: #333;
+}
+
+.logoDinner {
+    height: 80px;
+    width: auto;
+}
+
+.receipt-box {
+    max-width: 650px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px 30px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+    text-align: center;
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    margin: 0 0 5px 0;
+    color: #1f2937;
+}
+
+.queue-badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 16px;
+    background-color: #eb5d25;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 20px;
+}
+
+.info-grid {
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.info-grid td {
+    padding: 4px 0;
+}
+
+.text-right {
+    text-align: right;
+}
+
+table.items {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+table.items th {
+    background-color: #f8fafc;
+    border-bottom: 2px solid #cbd5e1;
+    text-align: left;
+    padding: 10px 8px;
+}
+
+table.items td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 8px;
+}
+
+.summary {
+    width: 100%;
+    font-size: 14px;
+}
+
+.summary td {
+    padding: 5px 8px;
+    text-align: right;
+}
+
+.summary-amount {
+    width: 150px;
+}
+
+.summary tr.grand-total td {
+    font-size: 17px;
+    font-weight: bold;
+    color: #111827;
+    border-top: 2px solid #333;
+    padding-top: 10px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px dashed #ccc;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.logoDinner-Icon {
+    align-items: center;
+    height: 50px;
+    width: auto;
+}
